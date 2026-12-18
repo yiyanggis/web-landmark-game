@@ -1,0 +1,5 @@
+.landmark { display:block; width:100%; height:100%; }
+.landmark.animated { animation: arrive .4s ease-out; }
+@keyframes arrive { from { transform: translateY(-12px) scale(.7); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { .landmark.animated { animation: none; } }
