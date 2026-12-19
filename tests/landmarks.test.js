@@ -1,8 +1,8 @@
-import test from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
-import { levels } from "./src/constants/gameData.js";
-import { landmarkSvg } from "./src/constants/landmarkArt.js";
-import { recordScore, scores } from "./src/scores.js";
+import { levels } from "../src/constants/gameData.js";
+import { landmarkSvg } from "../src/constants/landmarkArt.js";
+import { recordScore, scores } from "../src/scores.js";
 
 for (const level of levels) {
   test(level.name + " has unique cards, matching targets, art and hints", () => {

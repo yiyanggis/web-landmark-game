@@ -151,6 +151,7 @@ export default function App() {
   /* ---------- dragging ---------- */
   function startDrag(ev, landmark) {
     if (cancelDrag.current) return;
+    mapRef.current?.closeZoneHint();
     ev.preventDefault();
     if (landmark.id !== hintId) setHintId(null);
     begin();
@@ -205,8 +206,9 @@ export default function App() {
           <LevelNav levels={levels} index={index} onSelect={selectLevel} />
           <div className="status" aria-live="polite">
             {hinted && status === INTRO ? <span className="hint-message"><strong>{t(hinted.n)}</strong> &middot; {t("Look inside the gold outline.")}</span> : feedback}
+            {status === INTRO && !hinted && <> {t("Tap a zone for a clue.")}</>}
           </div>
-          <GameMap renderSvg={landmarkSvg} targetLabel="Landmark targets" collapsed
+          <GameMap items={landmarks} renderSvg={landmarkSvg} targetLabel="Landmark targets" collapsed
             hint={hinted?.hint} level={level} ref={mapRef} placed={placed} />
           <Tray key={gameId.current} items={remaining} Icon={LandmarkIcon} label="landmarks" hintId={hintId}
             onHint={toggleHint} draggingId={ghost && ghost.id} shake={shake} onPointerDown={startDrag} />
