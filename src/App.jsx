@@ -1,9 +1,11 @@
+import gameLog from "./game-log.json";
+import { useTranslation } from "web-map-ui/i18n";
 import { useEffect, useRef, useState } from "react";
 import { levels } from "./constants/gameData.js";
 import { recordScore, scores } from "./scores.js";
 import { Banner } from "web-map-ui";
 import {
-  formatTime, useTimer, GameMap, LevelNav, Timer, Tray, FinishDialog, Fireworks, Leaderboard
+  GameAbout, formatTime, useTimer, GameMap, LevelNav, Timer, Tray, FinishDialog, Fireworks, Leaderboard
 } from "web-map-ui/game";
 import { landmarkSvg } from "./constants/landmarkArt.js";
 import LandmarkIcon from "./components/LandmarkIcon.jsx";
@@ -26,6 +28,7 @@ function writeLevelUrl(id, push = false) {
 }
 
 export default function App() {
+  const { t } = useTranslation();
   const mapRef = useRef(null);
   const timer = useTimer();
 
@@ -102,14 +105,14 @@ export default function App() {
       setPlaced(next);
       if (hintId === landmark.id) setHintId(null);
       if (Object.keys(next).length === landmarks.length) {
-        setStatus(`All ${landmarks.length} landmarks matched, with ${misses} misses.`);
+        setStatus({ key: "All landmarks matched!" });
         finishGame(misses);
       } else {
-        setStatus(`Correct! ${landmark.n} matches ${level.zones[zone].l}.`);
+        setStatus({ key: "Correct! {{item}} matches {{place}}.", item: landmark.n, place: level.zones[zone].l });
       }
     } else {
       setMisses((m) => m + 1);
-      setStatus(`Not quite! Try a different location for ${landmark.n}.`);
+      setStatus({ key: "Not quite! Try a different location for {{item}}.", item: landmark.n });
       setShake(landmark.id);
       shakeTimer.current = setTimeout(() => setShake(null), 400);
     }
@@ -118,7 +121,7 @@ export default function App() {
 
   async function saveScore(name) {
     recordScore(level, { name, timeMs: finish.timeMs, misses });
-    setFinish((f) => ({ ...f, message: `Saved! Thanks, ${name}.`, canSave: false }));
+    setFinish((f) => ({ ...f, message: "Saved! Thanks, {{name}}.", savedName: name, canSave: false }));
     setBoardKey((k) => k + 1);
   }
 
@@ -184,6 +187,11 @@ export default function App() {
     setStatus(INTRO);
   }
 
+  const resultMessage = finish && t(finish.message, { name: finish.savedName });
+  const feedback = status === INTRO
+    ? t(INTRO)
+    : t(status.key, { item: status.item && t(status.item), place: status.place && t(status.place) });
+
   const hinted = landmarks.find(a => a.id === hintId);
   const remaining = order.filter((a) => !placed[a.id]);
 
@@ -196,7 +204,7 @@ export default function App() {
         <main className="game">
           <LevelNav levels={levels} index={index} onSelect={selectLevel} />
           <div className="status" aria-live="polite">
-            {hinted && status === INTRO ? <span className="hint-message"><strong>{hinted.n}</strong> &middot; Look inside the gold outline.</span> : status}
+            {hinted && status === INTRO ? <span className="hint-message"><strong>{t(hinted.n)}</strong> &middot; {t("Look inside the gold outline.")}</span> : feedback}
           </div>
           <GameMap renderSvg={landmarkSvg} targetLabel="Landmark targets" collapsed
             hint={hinted?.hint} level={level} ref={mapRef} placed={placed} />
@@ -207,17 +215,17 @@ export default function App() {
         {/* Right, 1/3: controls, timer, results */}
         <aside className="side">
           <div className="side-actions">
-            <span className="score">{Object.keys(placed).length} / {landmarks.length} placed · {misses} misses</span>
-            <button onClick={reset}>Play again</button>
-
+            <span className="score">{Object.keys(placed).length} / {landmarks.length} {t("placed")} &middot; {t("{{n}} misses", { n: misses })}</span>
+            <button onClick={reset}>{t("Play again")}</button>
+            <GameAbout game={gameLog} />
           </div>
           <Timer ms={timer.ms} />
           {finish && !dialogOpen && (
             <div className="finish">
-              <p>{finish.message}</p>
+              <p>{resultMessage}</p>
               <div className="row">
-                {finish.canSave && <button onClick={() => setDialogOpen(true)}>Save my time</button>}
-                <button onClick={() => setDialogOpen(true)}>Show results</button>
+                {finish.canSave && <button onClick={() => setDialogOpen(true)}>{t("Save my time")}</button>}
+                <button onClick={() => setDialogOpen(true)}>{t("Show results")}</button>
               </div>
             </div>
           )}
@@ -232,7 +240,7 @@ export default function App() {
           open={dialogOpen}
           time={finish.time}
           misses={finish.misses}
-          message={finish.message}
+          message={resultMessage}
           canSave={finish.canSave}
           onSave={saveScore}
           onClose={() => setDialogOpen(false)}

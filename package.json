@@ -15,7 +15,8 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-i18next": "^18.0.3",
-    "web-map-ui": "file:../web-map-ui"
+    "web-map-ui": "file:../web-map-ui",
+    "web-map-assets": "file:../web-map-assets"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",

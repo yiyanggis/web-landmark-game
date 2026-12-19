@@ -1,0 +1,27 @@
+{
+  "name": {
+    "en": "Famous Landmarks",
+    "zh-CN": "世界地标"
+  },
+  "description": {
+    "en": "Drag each landmark to its city. If you get stuck, use a map hint to narrow your search.",
+    "zh-CN": "把地标拖到它所在的城市。遇到困难时，可以用地图提示缩小范围。"
+  },
+  "versions": [
+    {
+      "version": "1.0.0",
+      "changes": {
+        "en": [
+          "Visit famous sights in World Tour and Europe.",
+          "Match two landmarks to the same city in the City Pairs bonus round.",
+          "Keep your ten fastest times for each round in this browser."
+        ],
+        "zh-CN": [
+          "在世界之旅和欧洲关卡中游览著名景点。",
+          "在城市配对奖励关卡中，把两个地标放到同一座城市。",
+          "浏览器会保存每关最快的十次成绩。"
+        ]
+      }
+    }
+  ]
+}
