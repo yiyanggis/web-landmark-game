@@ -5,7 +5,7 @@ import { levels } from "./constants/gameData.js";
 import { recordScore, scores } from "./scores.js";
 import { Banner } from "web-map-ui";
 import {
-  GameAbout, formatTime, useTimer, GameMap, LevelNav, Timer, Tray, FinishDialog, Fireworks, Leaderboard
+  GameAbout, formatTime, useTimer, GameMap, LevelNav, Timer, GuidedTray, useBeginnerGuide, FinishDialog, Fireworks, Leaderboard
 } from "web-map-ui/game";
 import { landmarkSvg } from "./constants/landmarkArt.js";
 import LandmarkIcon from "./components/LandmarkIcon.jsx";
@@ -29,6 +29,7 @@ function writeLevelUrl(id, push = false) {
 
 export default function App() {
   const { t } = useTranslation();
+  const guide = useBeginnerGuide("landmarks");
   const mapRef = useRef(null);
   const timer = useTimer();
 
@@ -102,6 +103,7 @@ export default function App() {
     if (zone === landmark.zoneId) {
       const next = { ...placedRef.current, [landmark.id]: landmark };
       placedRef.current = next;
+      guide.stop();
       setPlaced(next);
       if (hintId === landmark.id) setHintId(null);
       if (Object.keys(next).length === landmarks.length) {
@@ -129,6 +131,7 @@ export default function App() {
 
   function selectLevel(i, push = true) {
     writeLevelUrl(levels[i].id, push && i !== index);
+    guide.stop();
     cancelDrag.current?.();
     clearTimeout(shakeTimer.current);
     setShake(null);
@@ -209,8 +212,9 @@ export default function App() {
             {status === INTRO && !hinted && <> {t("Tap a zone for a clue.")}</>}
           </div>
           <GameMap items={landmarks} renderSvg={landmarkSvg} targetLabel="Landmark targets" collapsed
+            guideZone={guide.active && hinted?.zoneId}
             hint={hinted?.hint} level={level} ref={mapRef} placed={placed} />
-          <Tray key={gameId.current} items={remaining} Icon={LandmarkIcon} label="landmarks" hintId={hintId}
+          <GuidedTray guide={guide} key={gameId.current} items={remaining} Icon={LandmarkIcon} label="landmarks" hintId={hintId}
             onHint={toggleHint} draggingId={ghost && ghost.id} shake={shake} onPointerDown={startDrag} />
         </main>
 
@@ -219,6 +223,11 @@ export default function App() {
           <div className="side-actions">
             <span className="score">{Object.keys(placed).length} / {landmarks.length} {t("placed")} &middot; {t("{{n}} misses", { n: misses })}</span>
             <button onClick={reset}>{t("Play again")}</button>
+            {!guide.active && remaining.length > 0 && <button onClick={() => {
+              setHintId(null);
+              setStatus(INTRO);
+              guide.start();
+            }}>{t("How to play")}</button>}
             <GameAbout game={gameLog} />
           </div>
           <Timer ms={timer.ms} />

@@ -2,8 +2,10 @@ import { initialize, mswLoader } from "msw-storybook-addon";
 import i18n from "../language.js";
 import { handlers } from "../handlers.js";
 import "web-map-ui/theme.css";
+import "../../src/styles/landmark-theme.css";
 import "web-map-ui/game.css";
 
+document.documentElement.dataset.theme = "kids";
 initialize({ onUnhandledRequest: "error" });
 
 export default {

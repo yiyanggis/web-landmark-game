@@ -1,0 +1,7 @@
+@import "web-map-ui/themes/kids.css";
+
+:root[data-theme="kids"] {
+  --primary: #1761b6;
+  --page-image: radial-gradient(var(--edge) 1px, transparent 1px);
+  --page-size: 24px 24px;
+}
