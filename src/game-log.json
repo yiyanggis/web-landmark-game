@@ -9,6 +9,17 @@
   },
   "versions": [
     {
+      "version": "0.1.0 - alpha",
+      "changes": {
+        "en": [
+          "Explore landmarks and use the map clues to find their homes."
+        ],
+        "zh-CN": [
+          "探索世界地标，跟随地图线索找到它们的位置。"
+        ]
+      }
+    },
+    {
       "version": "1.0.0",
       "changes": {
         "en": [

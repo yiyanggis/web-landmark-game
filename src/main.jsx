@@ -1,4 +1,5 @@
 import { addTranslations } from "web-map-ui/i18n";
+import en from "./en.json";
 import chinese from "./zh-CN.json";
 import React from "react";
 import { createRoot } from "react-dom/client";
@@ -12,7 +13,7 @@ import App from "./App.jsx";
 
 import ja from "./ja.json";
 import es from "./es.json";
-addTranslations(chinese, {ja, es});
+addTranslations(chinese, { en, ja, es });
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
