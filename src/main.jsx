@@ -3,7 +3,6 @@ import en from "./en.json";
 import chinese from "./zh-CN.json";
 import React from "react";
 import { createRoot } from "react-dom/client";
-import "leaflet/dist/leaflet.css";
 import "web-map-ui/theme.css";
 import "./styles/landmark-theme.css";
 import "web-map-ui/game.css";

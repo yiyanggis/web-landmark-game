@@ -1,3 +1,5 @@
+import bannerImage from './landmarks-banner.png';
+import { MapLibreGameMap } from "web-map-ui/maplibre";
 import gameLog from "./game-log.json";
 import { useTranslation } from "web-map-ui/i18n";
 import { useEffect, useRef, useState } from "react";
@@ -5,7 +7,7 @@ import { levels } from "./constants/gameData.js";
 import { recordScore, scores } from "./scores.js";
 import { Banner } from "web-map-ui";
 import {
-  GameAbout, formatTime, useTimer, GameMap, LevelNav, Timer, GuidedTray, useBeginnerGuide, FinishDialog, Fireworks, Leaderboard
+  GameAbout, formatTime, useTimer, LevelNav, Timer, GuidedTray, useBeginnerGuide, FinishDialog, Fireworks, Leaderboard
 } from "web-map-ui/game";
 import { landmarkSvg } from "./constants/landmarkArt.js";
 import LandmarkIcon from "./components/LandmarkIcon.jsx";
@@ -201,7 +203,7 @@ export default function App() {
 
   return (
     <>
-      <Banner title="Famous Landmarks" subtitle="Where in the world do these landmarks belong?" />
+      <Banner image={bannerImage} title="Famous Landmarks" subtitle="Where in the world do these landmarks belong?" />
 
       <div className="layout">
         {/* Left, 2/3: the map and the landmarks to place */}
@@ -211,7 +213,7 @@ export default function App() {
             {hinted && status === INTRO ? <span className="hint-message"><strong>{t(hinted.n)}</strong> &middot; {t("Look inside the gold outline.")}</span> : feedback}
             {status === INTRO && !hinted && <> {t("Tap a zone for a clue.")}</>}
           </div>
-          <GameMap items={landmarks} renderSvg={landmarkSvg} targetLabel="Landmark targets" collapsed
+          <MapLibreGameMap items={landmarks} renderSvg={landmarkSvg} targetLabel="Landmark targets" collapsed
             guideZone={guide.active && hinted?.zoneId}
             hint={hinted?.hint} level={level} ref={mapRef} placed={placed} />
           <GuidedTray guide={guide} key={gameId.current} items={remaining} Icon={LandmarkIcon} label="landmarks" hintId={hintId}
