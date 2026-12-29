@@ -1,0 +1,14 @@
+.map-dialog.construction { width:min(440px,94vw); border:4px solid white; background:#fff9e9; color:#183b54; }
+.construction .dialog-heading { background:#a5e7fa; padding-bottom:0; }
+.construction .dialog-body { padding:0 20px 18px; }
+.construction svg { display:block; width:calc(100% + 40px); margin-inline:-20px; background:linear-gradient(#a5e7fa,#e6fcff); }
+.construction .build-status { display:flex; justify-content:space-between; gap:12px; margin:16px 0 6px; font-weight:800; }
+.construction progress { width:100%; height:18px; accent-color:#13856e; }
+@media (prefers-reduced-motion:no-preference) {
+  .construction .hoist { transition:transform 50ms linear; }
+}
+@media (max-height:420px) {
+  .construction svg { height:36vh; }
+}
+
+.map-dialog.construction button.dialog-close { color:#183b54; }

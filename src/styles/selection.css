@@ -1,0 +1,111 @@
+.game-switch {display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:0 0 10px}
+.game-switch .choose-game {padding:10px 15px;background:var(--primary);color:white;border:none;border-radius:14px;font-weight:700;cursor:pointer}
+.game-switch strong {flex:1;text-align:center}
+.collection {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.collection>span {display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff2c4;color:#87602c;font-weight:bold}
+.collection>b {margin-left:auto}
+.finish-dialog .earned,.side .earned {display:grid;justify-items:center;gap:5px;padding:10px;margin-bottom:8px;background:#fff1c8;color:#643c11;border-radius:12px;font-weight:bold}
+
+
+.map-dialog.expeditions {
+  --width:1080px; --pad:clamp(12px,2vw,24px);
+  color:#123f55; border:4px solid #fff9d9; border-radius:28px;
+  background:linear-gradient(#31c5d8,#9ae6eb 36%,#ffefb3 92%);
+}
+.expeditions .dialog-panel {max-height:calc(100dvh - 34px)}
+.expeditions .dialog-heading {background:transparent;padding:12px 14px 7px}
+.expeditions .dialog-heading h2 {
+  text-align:center; padding-left:48px; font-size:clamp(23px,4vw,39px); font-weight:1000;
+  color:#ce167b; paint-order:stroke fill; -webkit-text-stroke:6px #fffbd2;
+  filter:drop-shadow(0 4px #17738b); letter-spacing:-.02em
+}
+.expeditions .dialog-heading button.dialog-close {
+  border:3px solid #fff9b6; border-radius:50%; color:#174916;
+  background:linear-gradient(#ddff79,#8cd32c);box-shadow:0 4px #337b48;
+}
+.expeditions .dialog-body {
+  padding-top:10px;
+  background:radial-gradient(ellipse 55% 82px at 12% 100%,#8bd853 99%,transparent),
+    radial-gradient(ellipse 66% 110px at 90% 103%,#afe25e 99%,transparent);
+  background-attachment:local
+}
+.level-intro,.expedition-group {display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.level-intro {background:#ffffffad;padding:8px 12px;border-radius:20px}
+.expeditions .mode-intro {margin:0;font-size:14px;text-align:center}
+.expedition-group {margin:14px 0 0}
+.expeditions h3 {margin:0;font-size:17px;line-height:1.15;font-weight:900}
+.expedition-group strong {border-radius:20px;padding:2px 10px;background:#ffffffb8;font-size:14px}
+.expedition-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.expedition {
+  position:relative;margin:34px 0 6px;display:flex;flex-direction:column;gap:8px;align-items:stretch;
+  padding:12px 9px 13px;text-align:center;color:#632b0d;border-radius:25px;border:3px solid #fff0a2;
+  background:linear-gradient(150deg,#fff8bd 1%,#ffd66a 27%,#ffa32e 100%);
+  box-shadow:inset 0 -5px #f48419,inset 0 4px #ffffffa6,0 5px #c56319,0 9px 0 #28687838;
+}
+.expedition-title {display:grid;justify-items:center;align-content:center;flex:1;gap:4px}
+.expedition-title svg {width:100%;height:100%}
+.expedition-title h3 {font-size:16px}
+.expedition small,.expedition p {font-size:13px;line-height:1.25}
+.expedition .level-stars {position:absolute;top:-32px;left:0;right:0}
+.level-stars {display:flex;justify-content:center;gap:1px}
+.star-slot {display:grid;position:relative}
+.level-stars svg {width:31px;fill:#d8f1ee;stroke:#5b9da5;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 2px #36687855)}
+.star-slot:nth-child(2){transform:translateY(-4px) scale(1.12)}
+.star-slot[data-earned=true] svg{fill:#ffca28;stroke:#d96c09;filter:drop-shadow(0 2px #bf5914)}
+.expedition[data-locked=true] {background:linear-gradient(#f1fafb,#acd4df);border-color:#fff;color:#254965;box-shadow:inset 0 -5px #8db9c8,0 5px #56869b,0 9px #28687838}
+.expedition[data-locked=true] .art {filter:grayscale(.65)}
+.expedition p {margin:0;display:grid;place-content:center;min-height:92px;font-weight:bold}
+.expedition p span {font-size:30px}
+.play-modes {display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.expeditions .play-modes button {
+  background:linear-gradient(#148c73,#06705d);box-shadow:inset 0 2px #ffffff56,0 3px #064e49;
+  border-radius:15px;font-size:14px;padding:6px 2px;min-height:42px;
+}
+.expeditions .play-modes button+button {background:linear-gradient(#496ede,#214cad);box-shadow:inset 0 2px #ffffff56,0 3px #163580}
+.expeditions .play-modes button:hover {filter:brightness(1.12)}
+.play-modes button:active {transform:translateY(2px)}
+.prize-shelf {margin-top:20px;padding:10px 16px;background:#fffff0ed;border-radius:20px;text-align:center}
+.prize-shelf .collection {justify-content:center;margin:0 0 5px}
+.prize-shelf .collection b {margin:0}
+@media(max-width:940px){.expedition-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){
+  .expedition-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .expedition{padding-inline:6px}
+  .expedition-title h3 {font-size:15px}
+  .game-switch strong {font-size:14px}
+  .expeditions .dialog-heading h2 {padding-left:12px}
+}
+.earned .level-stars {gap:10px;padding:9px 0 5px}
+.finish-dialog .star-slot svg {width:clamp(42px,13vw,62px)}
+.earned .landmark-reveal {display:grid;justify-items:center}
+@media(prefers-reduced-motion:no-preference) {
+  .finish-dialog[open] .star-slot[data-earned=true] svg {
+    animation:win-star .52s var(--delay) cubic-bezier(.2,.7,.3,1) both;
+  }
+  .finish-dialog[open] .star-slot[data-earned=true]::after {
+    content:"";position:absolute;inset:45%;border-radius:50%;background:white;
+    box-shadow:0 -36px #fff,27px -24px #ed9323,36px 5px white,23px 28px #ed9323,
+      -10px 35px white,-31px 18px #ed9323,-35px -10px white,-22px -29px #ed9323;
+    animation:star-sparks .46s calc(var(--delay) + .22s) ease-out both;
+  }
+  .finish-dialog[open] .landmark-reveal {animation:win-animal .5s 1.35s ease-out both}
+}
+@keyframes win-star {
+  0% {opacity:0;transform:translateY(16px) rotate(-38deg) scale(.12)}
+  55% {opacity:1;transform:translateY(-5px) rotate(9deg) scale(1.22)}
+  78% {transform:rotate(-4deg) scale(.94)}
+  100% {opacity:1;transform:none}
+}
+@keyframes star-sparks {
+  from {opacity:0;transform:scale(.3)}
+  30% {opacity:1}
+  to {opacity:0;transform:scale(1.24)}
+}
+@keyframes win-animal {
+  from {opacity:0;transform:scale(.45)}
+  65% {opacity:1;transform:scale(1.1)}
+  to {opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce) {
+  .landmark-reveal * {animation:none!important}
+}

@@ -1,0 +1,121 @@
+/* Map and tray share a grid cell, with credits flowing below. */
+.landmark-board { display:grid; grid-template-columns:minmax(0,1fr); isolation:isolate; position:relative; }
+.landmark-board .ml-game { grid-area:1/1; height:clamp(540px,81svh,820px); min-width:0; }
+.landmark-board .maplibregl-ctrl-bottom-left { bottom:var(--dock-space,200px); }
+.landmark-dock {
+  grid-area:1/1;
+  place-self:end center;
+  z-index:4;
+  width:min(100% - 24px,722px);
+  min-width:0;
+  margin-bottom:12px;
+  padding:6px;
+  border-radius:23px;
+  background:var(--chip);
+  box-shadow:0 6px 24px #0b283844,0 1px 3px #0b283829;
+  color:var(--ink);
+  touch-action:none;
+}
+.landmark-dock .viewer { margin:0; gap:4px; }
+.landmark-dock .nav { width:38px; min-height:44px; border-radius:18px; box-shadow:none; font-size:28px; }
+.landmark-dock .scroller { container-type:inline-size; padding:4px 0; margin-inline:4px; }
+.landmark-dock .track { gap:6px; min-height:0; align-items:stretch; }
+.landmark-dock .chip, .landmark-dock .chip:hover {
+  box-sizing:border-box;
+  background:color-mix(in srgb,var(--land) 36%,var(--chip));
+  width:calc((100cqw - 18px)/4);
+  border:2px solid transparent;
+  border-radius:15px;
+  padding:6px;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  align-items:center;
+  text-align:center;
+}
+.landmark-dock .chip:hover { border-color:var(--ok); }
+.landmark-dock .chip[data-selected=true] { background:#fff1ac; color:#17394c; }
+.landmark-dock .chip .desc { display:none; }
+.landmark-dock .chip .name { margin:0; font-size:14px; line-height:1.15; }
+.landmark-dock .clue { margin:3px 0; font-size:13px; line-height:1.22; }
+.landmark-dock .hint-row { gap:3px; align-items:center; }
+.landmark-dock .hint-row button { min-height:36px; padding:3px; font-size:13px; }
+.landmark-dock .guide-panel { margin:0; gap:10px; }
+@container (max-width:545px) {
+  .landmark-dock .viewer .chip { width:calc((100cqw - 12px)/3); }
+}
+@container (max-width:398px) {
+  .landmark-dock .viewer .chip { width:calc((100cqw - 6px)/2); }
+}
+@container (max-width:220px) {
+  .landmark-dock .viewer .chip { width:100cqw; }
+}
+.landmark-dock .guide-panel .viewer .chip { width:100%; }
+@media (max-width:820px), (max-height:540px) {
+  .landmark-dock { width:min(100% - 12px,620px); margin-bottom:7px; padding:3px; border-radius:18px; }
+  .landmark-dock .viewer { gap:0; }
+  .landmark-dock .nav { width:34px; }
+  .landmark-dock .chip .art { width:42px !important; height:42px !important; }
+  .landmark-dock .chip .name { font-size:13px; }
+  .landmark-dock .clue { font-size:12px; }
+  .landmark-board .ml-layers { font-size:13px; }
+}
+@media (max-width:820px), (max-height:540px) {
+  #root .yg-duck { --duck-size:48px; --duck-gap:3px; }
+  .play-surface .status {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    margin:0;
+    height:52px;
+    font-size:14px;
+    font-weight:700;
+    line-height:1.15;
+  }
+  .play-surface .ml-game { height:calc(100svh - 104px); min-height:320px; }
+
+}
+@media (max-height:540px) and (min-width:560px) {
+  .landmark-board { --side-tray:1; }
+
+  .landmark-board .ml-game .ml-layers[open] { right:222px; }
+  #root .yg-duck { --duck-size:48px; --duck-gap:3px; }
+  .play-surface .status { height:36px; }
+  .play-surface .ml-game { min-height:250px; height:calc(100svh - 46px); }
+  .play-surface .landmark-dock { width:206px; place-self:center end; margin:40px 8px 0 0; }
+  .landmark-dock .guide-panel { display:block; }
+  .landmark-dock .guide-panel .clue { display:none; }
+  .landmark-dock .guide-coach p { margin:2px; }
+}
+
+.landmark-dock { position:relative; }
+.landmark-dock .tray-toggle:not(.secondary) {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:44px;
+  padding:6px 14px;
+  font-size:14px;
+  border-radius:18px;
+  white-space:nowrap;
+}
+.landmark-dock[data-open=true] .tray-toggle {
+  position:absolute;
+  bottom:calc(100% - 2px);
+  left:50%;
+  translate:-50% 0;
+  border-radius:16px 16px 0 0;
+}
+.play-surface .landmark-dock[data-open=false] {
+  width:fit-content;
+  padding:0;
+  place-self:end center;
+  margin:0 0 10px;
+}
+.tray-toggle[aria-expanded=false] svg { transform:rotate(180deg); }
+@media (max-height:540px) and (min-width:560px) {
+  .landmark-board:has(.landmark-dock[data-open=false]) { --side-tray:0; }
+  .landmark-board:has(.landmark-dock[data-open=false]) .ml-game .ml-layers[open] { right:10px; }
+}

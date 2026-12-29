@@ -3,3 +3,7 @@
 @keyframes arrive { from { transform: translateY(-12px) scale(.7); } to { transform: none; } }
 
 @media (prefers-reduced-motion: reduce) { .landmark.animated { animation: none; } }
+
+.building-tip { display:grid; justify-items:center; gap:8px; text-align:center; }
+.building-tip button { padding:6px 12px; }
+.yg-duck .yg-bubble { max-height:calc(100svh - var(--duck-size) - 36px); overflow:auto; }

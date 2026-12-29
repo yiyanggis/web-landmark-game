@@ -31,3 +31,19 @@ test("scores keep the fastest ten for each round separately", () => {
   assert.equal(scores(levels[0])[0].timeMs, 1000);
   assert.deepEqual(scores(levels[1]), []);
 });
+
+import { facts } from "../src/constants/facts";
+import zh from "../src/zh-CN.json";
+import ja from "../src/ja.json";
+import es from "../src/es.json";
+import en from "../src/en.json";
+
+test("every playable landmark has a fact and translations", () => {
+  for (const level of levels) for (const card of level.landmarks) {
+    assert.ok(facts[card.id], card.id);
+    for (const dictionary of [en, zh, ja, es]) {
+      for (const text of [level.name, card.n, card.hint.clue, facts[card.id], level.zones[card.zoneId].l])
+        assert.ok(dictionary[text], text);
+    }
+  }
+});
